@@ -3,24 +3,10 @@ import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { FaWhatsapp, FaTelegramPlane } from "react-icons/fa";
 import { useTranslation } from 'react-i18next';
-import ActivatedModal from "../../ActivatedModal"
 
 export const Footer: React.FC = () => {
   const { t } = useTranslation();
-  const [showModal, setShowModal] = useState(false);
-  
-    useEffect(() => {
-      const timer = setTimeout(() => {
-        setShowModal(true);
-      }, 15000); // 15 seconds
-  
-      return () => clearTimeout(timer);
-    }, []);
-  
-    const handleCloseModal = () => {
-      setShowModal(false);
-    };
-  
+
   return (
     <footer className="bg-ocean-darkest/80 backdrop-blur-sm border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -84,7 +70,6 @@ export const Footer: React.FC = () => {
           </p>
         </div>
       </div>
-      {showModal && <ActivatedModal onClose={handleCloseModal} />}
     </footer>
   );
 };
