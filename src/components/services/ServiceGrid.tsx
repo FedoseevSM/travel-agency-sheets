@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ServiceCard } from './ServiceCard';
-import { getServices } from '@/lib/services';
+import { getServices } from '@/lib/services-1';
 import { Service, ServiceCategory, ServiceLocation, ServiceCity } from '@/types/service';
 
 interface ServiceGridProps {
@@ -34,7 +34,7 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
     const fetchServices = async () => {
       try {
         setLoading(true);
-        const data = await getServices(searchQuery);
+        const data = await getServices();
         
         // Client-side filtering
         const filteredData = data.filter(service => {
@@ -44,13 +44,13 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
           const matchesLocation = !selectedLocation || service.location === selectedLocation;
           const matchesCity = !selectedCity || service.city === selectedCity;
           
-          const matchesPrice = (!selectedMinPrice || service.price.amount >= selectedMinPrice) &&
-            (!selectedMaxPrice || service.price.amount <= selectedMaxPrice);
+          const matchesPrice = (!selectedMinPrice || service.priceAmount >= selectedMinPrice) &&
+            (!selectedMaxPrice || service.priceAmount <= selectedMaxPrice);
           
           return matchesCategories && matchesLocation && matchesCity && matchesPrice;
         });
 
-        setServices(filteredData);
+        setServices(data);
         setError(null);
       } catch (err) {
         console.error('Failed to fetch services:', err);

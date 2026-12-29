@@ -67,16 +67,16 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
             <div className="flex items-center text-ocean-light text-sm">
               <Clock className="h-4 w-4 mr-2 flex-shrink-0" />
               <span className="line-clamp-2">
-                {service.duration.days} {service.duration.days === 1 ? 'день' : 'дня'} {' '}
-                {service.duration.nights > 0 && `${service.duration.nights} ${service.duration.nights === 1 ? 'ночь' : 'ночи'}`}
+                {service.durationDays} {service.durationDays === 1 ? 'день' : 'дня'} {' '}
+                {service.durationNights > 0 && `${service.durationNights} ${service.durationNights === 1 ? 'ночь' : 'ночи'}`}
               </span>
             </div>
             <div className="text-right ml-4">
               <div className="text-ocean-light text-sm font-medium whitespace-nowrap">
-                Взрослый: <span className="text-white">{formatPrice(service.price.adult)} {service.price.currency}</span>
+                Взрослый: <span className="text-white">{formatPrice(service.priceAdult)} {service.priceCurrency}</span>
               </div>
               <div className="text-ocean-light text-sm font-medium whitespace-nowrap">
-                Ребенок: <span className="text-white">{formatPrice(service.price.child)} {service.price.currency}</span>
+                Ребенок: <span className="text-white">{formatPrice(service.priceChild)} {service.priceCurrency}</span>
               </div>
             </div>
           </div>
