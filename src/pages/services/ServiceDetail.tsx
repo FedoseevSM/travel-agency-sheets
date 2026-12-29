@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { getServiceById, getServices, getRelatedServices } from '@/lib/services';
+import { getServiceById, getServices } from '@/lib/services-1';
 import { Service, PricingOption } from '@/types/service';
 import { ArrowLeft, Check, X, Clock, Users, Calendar, CreditCard, Info } from 'lucide-react';
 import { HeaderBackground } from '@/components/layout/HeaderBackground';
 import { ContactFormModal } from '@/components/modals/ContactFormModal';
 import { ServiceTestimonials } from '@/components/services/ServiceTestimonials';
 import { ServiceCard } from '@/components/services/ServiceCard';
-import { supabase } from '@/lib/supabase';
+// import { supabase } from '@/lib/supabase';
 import { translateText } from '@/lib/cohere';
-import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
+// import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
 
 const LoadingBlock = () => (
   <div className="animate-pulse space-y-3">
@@ -53,24 +53,24 @@ const ServiceDetail = () => {
         
         setService(serviceData);
         
-        if (serviceData) {
-          // Load related services if available
-          if (serviceData.relatedServices && serviceData.relatedServices.length > 0) {
-            const related = await getRelatedServices(serviceData.relatedServices);
-            setRelatedServices(related);
-          }
+        // if (serviceData) {
+        //   // Load related services if available
+        //   if (serviceData.relatedServices && serviceData.relatedServices.length > 0) {
+        //     const related = await getRelatedServices(serviceData.relatedServices);
+        //     setRelatedServices(related);
+        //   }
 
-          // Load recommended services based on categories
-          const recommended = allServices
-            .filter(s => 
-              s.id !== serviceData.id && 
-              !serviceData.relatedServices?.includes(s.id) &&
-              s.categories.some(cat => serviceData.categories.includes(cat))
-            )
-            .slice(0, 3);
+        //   // Load recommended services based on categories
+        //   const recommended = allServices
+        //     .filter(s => 
+        //       s.id !== serviceData.id && 
+        //       !serviceData.relatedServices?.includes(s.id) &&
+        //       s.categories.some(cat => serviceData.categories.includes(cat))
+        //     )
+        //     .slice(0, 3);
             
-          setRecommendedServices(recommended);
-        }
+        //   setRecommendedServices(recommended);
+        // }
         
         if (serviceData?.pricingOptions?.length > 0) {
           setSelectedOption(serviceData.pricingOptions[0]);
@@ -102,16 +102,16 @@ const ServiceDetail = () => {
           }
           
           // Get stored translations
-          const { data: storedTranslations, error: fetchError } = await supabase
-            .from('services')
-            .select('descriptionEn, programEn')
-            .eq('id', service.id)
-            .single();
+          // const { data: storedTranslations, error: fetchError } = await supabase
+          //   .from('services')
+          //   .select('descriptionEn, programEn')
+          //   .eq('id', service.id)
+          //   .single();
 
-          if (fetchError) {
-            console.error('Error fetching translations:', fetchError);
-            return;
-          }
+          // if (fetchError) {
+          //   console.error('Error fetching translations:', fetchError);
+          //   return;
+          // }
 
           // If we have stored translations, show them immediately
           if (storedTranslations?.descriptionEn) {
@@ -152,19 +152,19 @@ const ServiceDetail = () => {
           }
 
           // Update translations in Supabase if needed
-          if (needsUpdate) {
-            const { error: updateError } = await supabase
-              .from('services')
-              .update({
-                descriptionEn: newDescriptionEn,
-                programEn: newProgramEn
-              })
-              .eq('id', service.id);
+          // if (needsUpdate) {
+          //   const { error: updateError } = await supabase
+          //     .from('services')
+          //     .update({
+          //       descriptionEn: newDescriptionEn,
+          //       programEn: newProgramEn
+          //     })
+          //     .eq('id', service.id);
 
-            if (updateError) {
-              console.error('Error updating translations:', updateError);
-            }
-          }
+          //   if (updateError) {
+          //     console.error('Error updating translations:', updateError);
+          //   }
+          // }
         } catch (error) {
           console.error('Translation error:', error);
           // Fallback to original text
@@ -188,48 +188,48 @@ const ServiceDetail = () => {
     navigate(`/services/${serviceId}`);
   };
 
-  const handleTestimonialSubmit = async (testimonial: {
-    rating: number;
-    comment: string;
-    author: string;
-  }) => {
-    if (!service) return;
+  // const handleTestimonialSubmit = async (testimonial: {
+  //   rating: number;
+  //   comment: string;
+  //   author: string;
+  // }) => {
+  //   if (!service) return;
 
-    const newTestimonial = {
-      id: crypto.randomUUID(),
-      ...testimonial,
-      date: new Date().toLocaleDateString('ru-RU'),
-    };
+  //   const newTestimonial = {
+  //     id: crypto.randomUUID(),
+  //     ...testimonial,
+  //     date: new Date().toLocaleDateString('ru-RU'),
+  //   };
 
-    const { data: currentService, error: fetchError } = await supabase
-      .from('services')
-      .select('testimonials')
-      .eq('id', service.id)
-      .single();
+  //   const { data: currentService, error: fetchError } = await supabase
+  //     .from('services')
+  //     .select('testimonials')
+  //     .eq('id', service.id)
+  //     .single();
 
-    if (fetchError) {
-      throw fetchError;
-    }
+  //   if (fetchError) {
+  //     throw fetchError;
+  //   }
 
-    const updatedTestimonials = [
-      ...(currentService?.testimonials || []),
-      newTestimonial
-    ];
+  //   const updatedTestimonials = [
+  //     ...(currentService?.testimonials || []),
+  //     newTestimonial
+  //   ];
 
-    const { error: updateError } = await supabase
-      .from('services')
-      .update({ testimonials: updatedTestimonials })
-      .eq('id', service.id);
+  //   const { error: updateError } = await supabase
+  //     .from('services')
+  //     .update({ testimonials: updatedTestimonials })
+  //     .eq('id', service.id);
 
-    if (updateError) {
-      throw updateError;
-    }
+  //   if (updateError) {
+  //     throw updateError;
+  //   }
 
-    setService(prev => prev ? {
-      ...prev,
-      testimonials: updatedTestimonials
-    } : null);
-  };
+  //   setService(prev => prev ? {
+  //     ...prev,
+  //     testimonials: updatedTestimonials
+  //   } : null);
+  // };
 
   if (loading) {
     return (
@@ -256,9 +256,9 @@ const ServiceDetail = () => {
 
   const currentPricing = selectedOption || {
     price: {
-      adult: service.price.adult,
-      child: service.price.child,
-      currency: service.price.currency
+      adult: service.priceAdult,
+      child: service.priceChild,
+      currency: service.priceCurrency
     }
   };
 
@@ -291,7 +291,7 @@ const ServiceDetail = () => {
                 )}
 
                       {/* Gallery */}
-      <ServiceGallery images={service.gallery} title={service.title} />
+      {/* <ServiceGallery images={service.gallery} title={service.title} /> */}
 
 
                 {/* Program Section */}
@@ -324,8 +324,8 @@ const ServiceDetail = () => {
                     <h2 className="text-2xl font-bold">{t('services.detail.duration')}</h2>
                   </div>
                   <p className="text-ocean-light text-lg">
-                    {service.duration.days} {service.duration.days === 1 ? 'день' : 'дня'} {' '}
-                    {service.duration.nights > 0 && `${service.duration.nights} ${service.duration.nights === 1 ? 'ночь' : 'ночи'}`}
+                    {service.durationDays} {service.durationDays === 1 ? 'день' : 'дня'} {' '}
+                    {service.durationNights > 0 && `${service.durationNights} ${service.durationNights === 1 ? 'ночь' : 'ночи'}`}
                   </p>
                 </div>
 
@@ -416,13 +416,13 @@ const ServiceDetail = () => {
                 )}
 
                 {/* Testimonials Section */}
-                {service.testimonials && (
+                {/* {service.testimonials && (
                   <ServiceTestimonials 
                     testimonials={service.testimonials}
                     serviceId={service.id}
-                    onTestimonialSubmit={handleTestimonialSubmit}
+                    // onTestimonialSubmit={handleTestimonialSubmit}
                   />
-                )}
+                )} */}
               </div>
             </div>
           </div>

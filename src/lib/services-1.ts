@@ -19,3 +19,20 @@ export const getServices = async () => {
         console.error('Ошибка загрузки таблицы:', e);
       });
 }
+
+export const getServiceById = async (id: string) => {
+    const controller = new AbortController();
+  
+    return sheets(SHEET_URL, controller.signal)
+      .then((rows) => {
+        console.log('Данные таблицы:', rows);
+        console.log(JSON.stringify(rows, null, 2));
+        const row = rows.find(row => row.id === id);
+        console.log('Нужная строка:', row);
+        return row;
+      })
+      .catch((e: unknown) => {
+        if ((e as Error).name === 'AbortError') return;
+        console.error('Ошибка загрузки таблицы:', e);
+      });
+}
