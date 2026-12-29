@@ -1,4 +1,5 @@
 import React from 'react';
+import background from '/assets/background.png'
 
 interface HeaderBackgroundProps {
   height?: string;
@@ -9,7 +10,7 @@ export const HeaderBackground: React.FC<HeaderBackgroundProps> = ({ height = '20
     <div className="absolute top-0 left-0 right-0" style={{ height }}>
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&q=80"
+          src={background}
           alt="Phuket"
           className="w-full h-full object-cover object-bottom"
         />

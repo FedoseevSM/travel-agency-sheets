@@ -4,6 +4,7 @@ import { Header } from './components/layout/Header/Header';
 import { Footer } from './components/layout/Footer/Footer';
 import { ChatBot } from './components/chat/ChatBot';
 import { RecentBookings } from './components/marketing/RecentBookings';
+import SheetJson from './test'
 
 // Lazy load pages
 const Home = React.lazy(() => import('./pages/Home'));
@@ -46,6 +47,7 @@ function App() {
             </Routes>
           </Suspense>
         </main>
+        <SheetJson />
         <Footer />
         <ChatBot />
         <div id="modal-root" className="relative z-[9999]" />

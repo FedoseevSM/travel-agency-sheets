@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { SocialLinkModal } from './modals/SocialLinkModal';
+import manager from '/assets/manager.png'
 
 export const SpecialOfferWidget = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -9,7 +10,7 @@ export const SpecialOfferWidget = () => {
     name: 'Анна',
     role: 'Персональный консультант',
     experience: '5 лет опыта',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80',
+    avatar: manager,
     whatsappUrl: `https://wa.me/${import.meta.env.VITE_WA_PHONE_NUMBER}`
   };
 

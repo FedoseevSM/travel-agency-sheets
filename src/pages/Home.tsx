@@ -6,6 +6,7 @@ import { ContactForm } from '@/components/ContactForm';
 import { BookingGuide } from '@/components/BookingGuide';
 import { FAQ } from '@/components/FAQ';
 import { SpecialOfferWidget } from '@/components/SpecialOfferWidget';
+import background from '/assets/background.png'
 
 // Lazy load components
 const WeatherWidget = React.lazy(() => import('@/components/weather/WeatherWidget').then(m => ({ default: m.WeatherWidget })));
@@ -22,7 +23,7 @@ const Home: React.FC = () => {
       <div className="relative min-h-[100dvh]">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&q=80"
+            src={background}
             alt="Phuket"
             className="w-full h-full object-cover"
           />
