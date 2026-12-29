@@ -78,7 +78,8 @@ export const SocialLinkModal: React.FC<SocialLinkModalProps> = ({
             </div>
 
             {/* Actions */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* Заменили колонки с 2 до одной */}
+            <div className="grid grid-cols-1 gap-4">
               <a
                 href={url}
                 target="_blank"
@@ -89,9 +90,10 @@ export const SocialLinkModal: React.FC<SocialLinkModalProps> = ({
                 <ExternalLink className="h-5 w-5" />
                 Открыть
               </a>
+              {/* Спрятали кнопку через класс hidden */}
               <button
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 px-4 py-2 bg-white/10 text-ocean-light 
+                className="hidden flex items-center justify-center gap-2 px-4 py-2 bg-white/10 text-ocean-light 
                          rounded-lg hover:bg-white/20 transition-colors"
               >
                 <QrCode className="h-5 w-5" />
