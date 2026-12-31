@@ -3,18 +3,20 @@ import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getServiceById, getServices } from '@/lib/services-1';
 import { Service, PricingOption } from '@/types/service';
-import { ArrowLeft, Check, X, Clock, Users, Calendar, CreditCard, Info } from 'lucide-react';
+import { ArrowLeft, Check, X, Clock, Users, Calendar, CreditCard, Info, Camera } from 'lucide-react';
 import { HeaderBackground } from '@/components/layout/HeaderBackground';
 import { ContactFormModal } from '@/components/modals/ContactFormModal';
 import { ServiceTestimonials } from '@/components/services/ServiceTestimonials';
 import { ServiceCard } from '@/components/services/ServiceCard';
 // import { supabase } from '@/lib/supabase';
 import { translateText } from '@/lib/cohere';
-// import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
+import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
 
 const requirements = ["Купальные принадлежности","Фотоаппарат","Деньги на личные расходы"];
-const included = ["Трансфер", "Обед", "Гид", "Катание на каноэ","Страховка"];
+const included = ["Трансфер", "Обед", "Гид", "Страховка"];
 const notIncluded = ["Личные расходы"];
+
+const gallery = ["https://i.ibb.co/DfjCQ0kL/zv-S1-Qmx-Ioy-Olsu-9-MOTAAgxy-XH48xh6-Xn-TWv-Uy-Pi-Vg.jpg", "https://i.ibb.co/fGLjhdXS/m-Kk-UW-3k-Iygbuvtu-GWy0-P-se-Bs-Uy-VAo-u-IY2-JD1-Kr-I.jpg"];
 
 const LoadingBlock = () => (
   <div className="animate-pulse space-y-3">
@@ -294,8 +296,16 @@ const ServiceDetail = () => {
                   <p className="text-lg md:text-xl text-teal-100 mb-8">{translatedDescription}</p>
                 )}
 
-                      {/* Gallery */}
-      {/* <ServiceGallery images={service.gallery} title={service.title} /> */}
+                {/* Gallery */}
+                {gallery && gallery.length > 0 && (
+                  <div className="mb-8">
+                    <div className="flex items-center text-white mb-4">
+                    <Camera className="h-6 w-6 mr-3 text-ocean-light" />
+                    <h2 className="text-2xl font-bold">Все фото</h2>
+                  </div>
+                  <ServiceGallery images={gallery} title={service.title} />
+                  </div>
+                )}
 
 
                 {/* Program Section */}
