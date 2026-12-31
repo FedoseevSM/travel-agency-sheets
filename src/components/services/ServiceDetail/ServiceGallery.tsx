@@ -46,32 +46,34 @@ export const ServiceGallery: React.FC<ServiceGalleryProps> = ({ images, title })
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        </div>
 
-        {/* Navigation Buttons */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handlePrevImage();
-          }}
-          className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white
-                   hover:bg-black/70 transition-colors"
-          aria-label="Предыдущее фото"
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleNextImage();
-          }}
-          className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white
-                   hover:bg-black/70 transition-colors"
-          aria-label="Следующее фото"
-        >
-          <ChevronRight className="h-6 w-6" />
-        </button>
-
+          {/* Navigation Buttons */}
+          <div>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrevImage();
+              }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white
+                      hover:bg-black/70 transition-colors"
+              aria-label="Предыдущее фото"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNextImage();
+              }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white
+                      hover:bg-black/70 transition-colors"
+              aria-label="Следующее фото"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+            </div>
+          </div>
+        
         {/* Thumbnails */}
         <div className="flex gap-2 mt-4 overflow-x-auto pb-2">
           {images.map((image, index) => (
