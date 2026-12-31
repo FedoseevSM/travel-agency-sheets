@@ -1,14 +1,5 @@
 import { ServiceCategory, ServiceLocation, ServiceCity } from './serviceTypes';
 
-export interface Testimonial {
-  id: string;
-  author: string;
-  rating: number;
-  comment: string;
-  date: string;
-  avatar?: string;
-}
-
 export interface PricingOption {
   id: string;
   name: string;
@@ -49,6 +40,5 @@ export interface Service {
     amount: number;
     currency: string;
   };
-  testimonials?: Testimonial[];
   relatedServices?: string[];
 }

@@ -6,7 +6,6 @@ import { Service, PricingOption } from '@/types/service';
 import { ArrowLeft, Check, X, Clock, Users, Calendar, CreditCard, Info, Camera } from 'lucide-react';
 import { HeaderBackground } from '@/components/layout/HeaderBackground';
 import { ContactFormModal } from '@/components/modals/ContactFormModal';
-import { ServiceTestimonials } from '@/components/services/ServiceTestimonials';
 import { ServiceCard } from '@/components/services/ServiceCard';
 // import { supabase } from '@/lib/supabase';
 // import { translateText } from '@/lib/cohere';
@@ -194,49 +193,6 @@ const ServiceDetail = () => {
     navigate(`/services/${serviceId}`);
   };
 
-  // const handleTestimonialSubmit = async (testimonial: {
-  //   rating: number;
-  //   comment: string;
-  //   author: string;
-  // }) => {
-  //   if (!service) return;
-
-  //   const newTestimonial = {
-  //     id: crypto.randomUUID(),
-  //     ...testimonial,
-  //     date: new Date().toLocaleDateString('ru-RU'),
-  //   };
-
-  //   const { data: currentService, error: fetchError } = await supabase
-  //     .from('services')
-  //     .select('testimonials')
-  //     .eq('id', service.id)
-  //     .single();
-
-  //   if (fetchError) {
-  //     throw fetchError;
-  //   }
-
-  //   const updatedTestimonials = [
-  //     ...(currentService?.testimonials || []),
-  //     newTestimonial
-  //   ];
-
-  //   const { error: updateError } = await supabase
-  //     .from('services')
-  //     .update({ testimonials: updatedTestimonials })
-  //     .eq('id', service.id);
-
-  //   if (updateError) {
-  //     throw updateError;
-  //   }
-
-  //   setService(prev => prev ? {
-  //     ...prev,
-  //     testimonials: updatedTestimonials
-  //   } : null);
-  // };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-ocean-darkest pt-20 md:pt-24 relative">
@@ -402,41 +358,6 @@ const ServiceDetail = () => {
                   </div>
                 )}
 
-                {/* Itinerary Section */}
-                {service.itinerary && service.itinerary.length > 0 && (
-                  <div className="mb-8">
-                    <div className="flex items-center text-white mb-4">
-                      <Calendar className="h-6 w-6 mr-3 text-ocean-light" />
-                      <h2 className="text-2xl font-bold">Расписание</h2>
-                    </div>
-                    <div className="space-y-4">
-                      {service.itinerary.map((day, index) => (
-                        <div key={index} className="bg-white/5 rounded-lg p-6">
-                          <h3 className="text-xl font-bold text-white mb-4">
-                            День {day.day}
-                          </h3>
-                          <ul className="space-y-3">
-                            {day.activities.map((activity, actIndex) => (
-                              <li key={actIndex} className="flex items-start text-ocean-light">
-                                <div className="w-2 h-2 rounded-full bg-ocean-light mt-2 mr-3 flex-shrink-0" />
-                                {activity}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Testimonials Section */}
-                {/* {service.testimonials && (
-                  <ServiceTestimonials 
-                    testimonials={service.testimonials}
-                    serviceId={service.id}
-                    // onTestimonialSubmit={handleTestimonialSubmit}
-                  />
-                )} */}
               </div>
             </div>
           </div>

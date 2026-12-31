@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { GalleryModal } from "./GalleryModal"
+import { GalleryModal } from "../../modals/GalleryModal"
 
 interface ServiceGalleryProps {
   images: string[];

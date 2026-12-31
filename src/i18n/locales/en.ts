@@ -114,7 +114,6 @@ export const en = {
       included: 'Included in price',
       notIncluded: 'Not included',
       requirements: 'What to bring',
-      testimonials: 'Customer Reviews',
       booking: {
         title: 'Book Now',
         selectOption: 'Select option',

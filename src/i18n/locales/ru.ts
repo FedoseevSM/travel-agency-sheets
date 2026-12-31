@@ -114,7 +114,6 @@ export const ru = {
       included: 'Включено в стоимость',
       notIncluded: 'Не включено в стоимость',
       requirements: 'Что взять с собой',
-      testimonials: 'Отзывы клиентов',
       booking: {
         title: 'Забронировать',
         selectOption: 'Выберите вариант',
