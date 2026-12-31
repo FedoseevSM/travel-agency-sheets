@@ -264,7 +264,7 @@ const ServiceDetail = () => {
     price: {
       adult: service.priceAdult,
       child: service.priceChild,
-      currency: service.priceCurrency
+      currency: "฿"
     }
   };
 
@@ -468,8 +468,8 @@ const ServiceDetail = () => {
                           <div className="text-sm opacity-80">{option.description}</div>
                         )}
                         <div className="mt-2 flex justify-between text-sm">
-                          <span>{t('services.detail.booking.priceBreakdown.adults')}: {option.price.adult} {option.price.currency}</span>
-                          <span>{t('services.detail.booking.priceBreakdown.children')}: {option.price.child} {option.price.currency}</span>
+                          <span>{t('services.detail.booking.priceBreakdown.adults')}: {option.price.adult} ฿</span>
+                          <span>{t('services.detail.booking.priceBreakdown.children')}: {option.price.child} ฿</span>
                         </div>
                       </button>
                     ))}
@@ -609,7 +609,7 @@ const ServiceDetail = () => {
         adults={adults}
         children={children}
         totalPrice={totalPrice}
-        currency={currentPricing.price.currency}
+        currency="฿"
       />
     </div>
   );

@@ -73,10 +73,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
             </div>
             <div className="text-right ml-4">
               <div className="text-ocean-light text-sm font-medium whitespace-nowrap">
-                Взрослый: <span className="text-white">{formatPrice(service.priceAdult)} {service.priceCurrency}</span>
+                Взрослый: <span className="text-white">{formatPrice(service.priceAdult)} ฿</span>
               </div>
               <div className="text-ocean-light text-sm font-medium whitespace-nowrap">
-                Ребенок: <span className="text-white">{formatPrice(service.priceChild)} {service.priceCurrency}</span>
+                Ребенок: <span className="text-white">{formatPrice(service.priceChild)} ฿</span>
               </div>
             </div>
           </div>
