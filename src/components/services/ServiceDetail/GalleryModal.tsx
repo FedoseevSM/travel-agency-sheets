@@ -6,13 +6,9 @@ export const GalleryModal = ({ open, onClose, currentImageIndex, images, title, 
   useEffect(() => {
     if (!open) return;
 
-    const onEsc = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onEsc);
-
     // блокируем прокрутку фона, пока открыта модалка
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onEsc);
       document.body.style.overflow = '';
     };
   }, [open, onClose]);
