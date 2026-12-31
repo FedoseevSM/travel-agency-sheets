@@ -9,7 +9,7 @@ import { ContactFormModal } from '@/components/modals/ContactFormModal';
 import { ServiceTestimonials } from '@/components/services/ServiceTestimonials';
 import { ServiceCard } from '@/components/services/ServiceCard';
 // import { supabase } from '@/lib/supabase';
-import { translateText } from '@/lib/cohere';
+// import { translateText } from '@/lib/cohere';
 import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
 
 const requirements = ["Купальные принадлежности","Фотоаппарат","Деньги на личные расходы"];
@@ -103,9 +103,9 @@ const ServiceDetail = () => {
       if (i18n.language === 'en') {
         try {
           // If we have titleEn, immediately show it and other stored translations
-          if (service.titleEn) {
-            setTranslatedDescription(service.titleEn);
-          }
+          // if (service.titleEn) {
+          //   setTranslatedDescription(service.titleEn);
+          // }
           
           // Get stored translations
           // const { data: storedTranslations, error: fetchError } = await supabase
@@ -120,42 +120,42 @@ const ServiceDetail = () => {
           // }
 
           // If we have stored translations, show them immediately
-          if (storedTranslations?.descriptionEn) {
-            setTranslatedDescription(storedTranslations.descriptionEn);
-            setIsTranslating(false);
-          }
-          if (storedTranslations?.programEn) {
-            setTranslatedProgram(storedTranslations.programEn);
-            setIsTranslating(false);
-          }
+          // if (storedTranslations?.descriptionEn) {
+          //   setTranslatedDescription(storedTranslations.descriptionEn);
+          //   setIsTranslating(false);
+          // }
+          // if (storedTranslations?.programEn) {
+          //   setTranslatedProgram(storedTranslations.programEn);
+          //   setIsTranslating(false);
+          // }
 
           // In background, verify translations
           let needsUpdate = false;
-          let newDescriptionEn = storedTranslations?.descriptionEn;
-          let newProgramEn = storedTranslations?.programEn;
+          // let newDescriptionEn = storedTranslations?.descriptionEn;
+          // let newProgramEn = storedTranslations?.programEn;
 
           // Only show loading state if we don't have stored translations
-          if (!storedTranslations?.descriptionEn && !service.titleEn) {
-            setIsTranslating(true);
-          }
+          // if (!storedTranslations?.descriptionEn && !service.titleEn) {
+          //   setIsTranslating(true);
+          // }
 
           // Check description translation
-          const freshDescriptionTranslation = await translateText(service.description, 'en');
-          if (!newDescriptionEn || freshDescriptionTranslation !== newDescriptionEn) {
-            newDescriptionEn = freshDescriptionTranslation;
-            setTranslatedDescription(newDescriptionEn);
-            needsUpdate = true;
-          }
+          // const freshDescriptionTranslation = await translateText(service.description, 'en');
+          // if (!newDescriptionEn || freshDescriptionTranslation !== newDescriptionEn) {
+          //   newDescriptionEn = freshDescriptionTranslation;
+          //   setTranslatedDescription(newDescriptionEn);
+          //   needsUpdate = true;
+          // }
 
           // Check program translation if exists
-          if (service.program) {
-            const freshProgramTranslation = await translateText(service.program, 'en');
-            if (!newProgramEn || freshProgramTranslation !== newProgramEn) {
-              newProgramEn = freshProgramTranslation;
-              setTranslatedProgram(newProgramEn);
-              needsUpdate = true;
-            }
-          }
+          // if (service.program) {
+          //   const freshProgramTranslation = await translateText(service.program, 'en');
+          //   if (!newProgramEn || freshProgramTranslation !== newProgramEn) {
+          //     newProgramEn = freshProgramTranslation;
+          //     setTranslatedProgram(newProgramEn);
+          //     needsUpdate = true;
+          //   }
+          // }
 
           // Update translations in Supabase if needed
           // if (needsUpdate) {
