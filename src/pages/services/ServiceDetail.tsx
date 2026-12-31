@@ -12,6 +12,10 @@ import { ServiceCard } from '@/components/services/ServiceCard';
 import { translateText } from '@/lib/cohere';
 // import { ServiceGallery } from '@/components/services/ServiceDetail/ServiceGallery';
 
+const requirements = ["Купальные принадлежности","Фотоаппарат","Деньги на личные расходы"];
+const included = ["Трансфер", "Обед", "Гид", "Катание на каноэ","Страховка"];
+const notIncluded = ["Личные расходы"];
+
 const LoadingBlock = () => (
   <div className="animate-pulse space-y-3">
     <div className="h-4 bg-white/10 rounded w-3/4"></div>
@@ -330,7 +334,7 @@ const ServiceDetail = () => {
                 </div>
 
                 {/* Included Section */}
-                {service.included && service.included.length > 0 && (
+                {included && included.length > 0 && (
                   <div className="mb-8">
                     <div className="flex items-center text-white mb-4">
                       <Check className="h-6 w-6 mr-3 text-emerald-500" />
@@ -338,7 +342,7 @@ const ServiceDetail = () => {
                     </div>
                     <div className="bg-white/5 rounded-lg p-6">
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {service.included.map((item, index) => (
+                        {included.map((item, index) => (
                           <li key={index} className="flex items-start">
                             <Check className="h-5 w-5 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" />
                             <span className="text-ocean-light">{item}</span>
@@ -350,7 +354,7 @@ const ServiceDetail = () => {
                 )}
 
                 {/* Not Included Section */}
-                {service.notIncluded && service.notIncluded.length > 0 && (
+                {notIncluded && notIncluded.length > 0 && (
                   <div className="mb-8">
                     <div className="flex items-center text-white mb-4">
                       <X className="h-6 w-6 mr-3 text-red-500" />
@@ -358,7 +362,7 @@ const ServiceDetail = () => {
                     </div>
                     <div className="bg-white/5 rounded-lg p-6">
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {service.notIncluded.map((item, index) => (
+                        {notIncluded.map((item, index) => (
                           <li key={index} className="flex items-start">
                             <X className="h-5 w-5 text-red-500 mr-2 mt-0.5 flex-shrink-0" />
                             <span className="text-ocean-light">{item}</span>
@@ -370,7 +374,7 @@ const ServiceDetail = () => {
                 )}
 
                 {/* Requirements Section */}
-                {service.requirements && service.requirements.length > 0 && (
+                {requirements && requirements.length > 0 && (
                   <div className="mb-8">
                     <div className="flex items-center text-white mb-4">
                       <Info className="h-6 w-6 mr-3 text-ocean-light" />
@@ -378,7 +382,7 @@ const ServiceDetail = () => {
                     </div>
                     <div className="bg-white/5 rounded-lg p-6">
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {service.requirements.map((item, index) => (
+                        {requirements.map((item, index) => (
                           <li key={index} className="flex items-start">
                             <span className="text-ocean-light">{item}</span>
                           </li>
