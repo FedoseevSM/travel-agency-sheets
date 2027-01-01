@@ -13,7 +13,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   onPageChange,
 }) => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
-  
+
   const getVisiblePages = () => {
     if (totalPages <= 5) return pages;
     

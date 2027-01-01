@@ -8,7 +8,7 @@ import { Pagination } from './Pagination';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Filter, ChevronDown, ChevronUp } from 'lucide-react';
 import { ServiceCategory, ServiceLocation, ServiceCity } from '@/types/service';
-import { getServices } from '@/lib/services';
+import { getServices } from '@/lib/services-1';
 import { useTranslation } from 'react-i18next';
 import { MapPin } from 'lucide-react';
 
@@ -45,7 +45,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     const fetchInitialData = async () => {
       try {
         const services = await getServices();
-        const prices = services.map(s => s.price.amount);
+        const prices = services.map(s => s.priceAmount);
         const min = Math.min(...prices);
         const max = Math.max(...prices);
         setMinPrice(min);
