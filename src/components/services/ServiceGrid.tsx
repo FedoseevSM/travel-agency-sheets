@@ -35,22 +35,37 @@ export const ServiceGrid: React.FC<ServiceGridProps> = ({
       try {
         setLoading(true);
         const data = await getServices();
+        const query = searchQuery.trim().toLowerCase();
         
         // Client-side filtering
-        const filteredData = data.filter(service => {
-          const matchesCategories = selectedCategories.length === 0 || 
-            service.categories.some(category => selectedCategories.includes(category));
-          
+        const filteredData = data.filter((service) => {
+          // 1. Фильтр по категориям (мультиселект)
+          const matchesCategories =
+            selectedCategories.length === 0 ||
+            service.categories.some((category) => selectedCategories.includes(category));
+        
+          // 2. Фильтр по локации
           const matchesLocation = !selectedLocation || service.location === selectedLocation;
+        
+          // 3. Фильтр по городу
           const matchesCity = !selectedCity || service.city === selectedCity;
-          
-          const matchesPrice = (!selectedMinPrice || service.priceAmount >= selectedMinPrice) &&
-            (!selectedMaxPrice || service.priceAmount <= selectedMaxPrice);
-          
-          return matchesCategories && matchesLocation && matchesCity && matchesPrice;
-        });
+        
+          // 4. Фильтр по цене (включая только min или только max)
+          const matchesPrice =
+            (!selectedMinPrice || service.priceAmount >= Number(selectedMinPrice)) &&
+            (!selectedMaxPrice || service.priceAmount <= Number(selectedMaxPrice));
+        
+          // 5. Поиск по трём полям
+          const matchesSearch =
+            !query ||
+            ['title', 'titleEn', 'description'].some((field) =>
+              String(service[field] ?? '').toLowerCase().includes(query)
+            );
+        
+          return matchesCategories && matchesLocation && matchesCity && matchesPrice && matchesSearch;
+        });        
 
-        setServices(data);
+        setServices(filteredData);
         setError(null);
       } catch (err) {
         console.error('Failed to fetch services:', err);
