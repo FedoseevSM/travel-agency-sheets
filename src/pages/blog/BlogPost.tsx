@@ -3,8 +3,10 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HeaderBackground } from '@/components/layout/HeaderBackground';
 import { BlogPost } from '@/types/blog';
-import { getBlogPostById, getAdjacentPosts } from '@/lib/blog';
+import { getBlogPostById } from '@/lib/blog-1';
+// import { getAdjacentPosts } from '@/lib/blog';
 import { useTranslation } from 'react-i18next';
+import { parseStringArray } from '@/utils/parseStringArray'
 
 const BlogPostPage = () => {
   const { t } = useTranslation();
@@ -27,10 +29,10 @@ const BlogPostPage = () => {
         
         const [postData, adjacentPostsData] = await Promise.all([
           getBlogPostById(id),
-          getAdjacentPosts(id)
+          // getAdjacentPosts(id)
         ]);
         setPost(postData);
-        setAdjacentPosts(adjacentPostsData);
+        // setAdjacentPosts(adjacentPostsData);
       } catch (err) {
         setError('Failed to load blog post');
         console.error(err);
@@ -105,7 +107,7 @@ const BlogPostPage = () => {
 
               {/* Tags */}
               <div className="flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
+                {parseStringArray(post.tags).map((tag) => (
                   <div
                     key={tag}
                     className="flex items-center px-3 py-1 bg-white/10 rounded-full text-sm text-ocean-light"
@@ -141,7 +143,7 @@ const BlogPostPage = () => {
             </div>
 
             {/* Navigation */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* <div className="grid grid-cols-2 gap-4">
               {adjacentPosts.prev && (
                 <Link
                   to={`/blog/${adjacentPosts.prev.id}`}
@@ -171,7 +173,7 @@ const BlogPostPage = () => {
                   </h3>
                 </Link>
               )}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

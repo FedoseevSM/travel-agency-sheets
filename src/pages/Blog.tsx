@@ -3,8 +3,9 @@ import { HeaderBackground } from '@/components/layout/HeaderBackground';
 import { Clock, Calendar, Tag, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BlogPost } from '@/types/blog';
-import { getBlogPosts } from '@/lib/blog';
+import { getBlogPosts } from '@/lib/blog-1';
 import { useTranslation } from 'react-i18next';
+import { parseStringArray } from '@/utils/parseStringArray'
 
 const categories = [
   { id: 'all', label: 'all' },
@@ -42,7 +43,7 @@ const Blog: React.FC = () => {
     const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+                         parseStringArray(post.tags).some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
@@ -189,7 +190,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
           
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {post.tags.map((tag) => (
+            {parseStringArray(post.tags).map((tag) => (
               <div
                 key={tag}
                 className="flex items-center px-3 py-1 bg-white/10 rounded-full text-sm text-ocean-light"

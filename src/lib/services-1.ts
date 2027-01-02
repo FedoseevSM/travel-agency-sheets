@@ -1,4 +1,4 @@
-import {sheets} from "@/lib/sheets"
+import { sheets } from "@/lib/sheets"
 
 const SHEET_ID = '1Zq5ZSzV3Ls_PHVBemzgBFBEO5bTuLuIiQIHgWndBU-Q';
 const GID = 0; // gid нужного листа из URL (#gid=...)
@@ -36,3 +36,5 @@ export const getServiceById = async (id: string) => {
         console.error('Ошибка загрузки таблицы:', e);
       });
 }
+
+// TODO: getRelatedServices
