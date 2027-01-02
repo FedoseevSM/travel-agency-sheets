@@ -162,16 +162,24 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
     <div className="bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden hover:bg-white/20 transition-colors">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="aspect-[4/3] md:aspect-auto">
+        <Link
+            to={`/blog/${post.id}`}
+          >
           <img
             src={post.imageUrl}
             alt={post.title}
             className="w-full h-full object-cover"
           />
+          </Link>
         </div>
         <div className="p-6 md:col-span-2">
+        <Link
+            to={`/blog/${post.id}`}
+          >
           <h2 className="text-2xl font-bold text-white mb-3">
             {post.title}
           </h2>
+        </Link>
           <p className="text-ocean-light mb-4">
             {post.description}
           </p>

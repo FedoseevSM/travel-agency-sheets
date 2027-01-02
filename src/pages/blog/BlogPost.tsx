@@ -12,10 +12,10 @@ const BlogPostPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
   const [post, setPost] = useState<BlogPost | null>(null);
-  const [adjacentPosts, setAdjacentPosts] = useState<{ prev: BlogPost | null; next: BlogPost | null }>({
-    prev: null,
-    next: null
-  });
+  // const [adjacentPosts, setAdjacentPosts] = useState<{ prev: BlogPost | null; next: BlogPost | null }>({
+  //   prev: null,
+  //   next: null
+  // });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
